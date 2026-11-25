@@ -72,7 +72,7 @@
         "No"
       ],
       "metadata": {
-        "description": "Choose whether to give the Network License Manager VM a hostname that is unique to this deployment. Select No to use the fixed hostname netlm-server. Select Yes to append a string derived from the resource group to the hostname, which avoids name resolution failures when you deploy more than one license manager into the same virtual network."
+        "description": "Choose whether to give the Network License Manager VM a hostname that is unique to this deployment. Select No to use the fixed hostname netlm-server. Select Yes to append a string derived from the resource group to the hostname, which avoids name resolution conflicts when you deploy multiple license manager VMs into the same virtual network."
       }
     }
   },
@@ -99,7 +99,7 @@
     "publisher": "mathworks-inc",
     "offer": "license-manager-ref-arch-win",
     "sku": "license-manager-ref-arch-win-sku-r2026b",
-    "version": "20262.0.1158886",
+    "version": "20262.0.1411756",
     "imageReference": {
       "publisher": "[variables('publisher')]",
       "offer": "[variables('offer')]",
@@ -354,7 +354,7 @@
           "fileUris": "[variables('fileUris')]"
         },
         "protectedSettings": {
-          "commandToExecute": "[if(variables('createPublicIPAddress'), concat(variables('installCommand'),' -DNS ', reference(variables('publicIPName'), '2023-06-01').dnsSettings.fqdn), concat(variables('installCommand'),' -DNS ', reference(variables('serverNICName'), '2023-06-01').ipConfigurations[0].properties.privateIPAddress))]"
+          "commandToExecute": "[if(variables('createPublicIPAddress'), concat(variables('installCommand'),' -DNS ', reference(variables('publicIPName'), '2023-06-01').dnsSettings.fqdn, ' -Username ', parameters('adminUsername')), concat(variables('installCommand'),' -DNS ', reference(variables('serverNICName'), '2023-06-01').ipConfigurations[0].properties.privateIPAddress, ' -Username ', parameters('adminUsername')))]"
         }
       }
     },

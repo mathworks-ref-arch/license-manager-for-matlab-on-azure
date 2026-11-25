@@ -42,7 +42,7 @@ The following resources are created.
         * Allow 22: Required for SSH into the network license manager server.
         * Allow 443: Required for communication between client and network license manager for MATLAB Dashboard server.
         * Allow 27000-27010: Required for communication from MATLAB and MATLAB workers to the network license manager for MATLAB.
-        * Allow all internal traffic: Open access to network traffic between all cluster nodes internally.
+        * Allow all internal traffic: Open access to network traffic between all resources in the virtual network.
 * Network interface (Microsoft.Network/networkInterfaces)
 * Optional Public IP Address (Microsoft.Network/publicIPAddresses)
 
