@@ -7,7 +7,7 @@ Click the **Deploy to Azure** button below to deploy the cloud resources on Azur
 <a href="https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fmathworks-ref-arch%2Flicense-manager-for-matlab-on-azure%2Fmaster%2Freleases%2Fv1%2Flatest%2Fazuredeploy.json" target="_blank"><img src="https://aka.ms/deploytoazurebutton"/></a></br></br>
 
 
-> VM Platform: Windows Server 2022
+> VM Platform: Windows Server 2025
 
 > MATLAB&reg; Release: R2026b
 
@@ -21,7 +21,7 @@ Clicking the **Deploy to Azure** button opens the "Custom deployment" page in yo
 | --------------- | ----------- |
 | **Instance Type** | Azure instance type, see https://docs.microsoft.com/en-us/azure/virtual-machines/windows/sizes. |
 | **Client IP Address List** | A list of comma separated IP address ranges that can be used to access the license manager. These must be valid IP CIDR ranges of the form x.x.x.x/x. Use the value &lt;your_client_ip_address&gt;/32 to restrict access to only your computer. |
-| **Admin Username** | Admin username, this is used to login to the Network License Manager for MATLAB dashboard. |
+| **Admin Username** | Admin username, this is used to login to the Network License Manager for MATLAB dashboard. The username must start with a letter or underscore and contain only letters, digits, underscores (_), periods (.) and hyphens (-). |
 | **Admin Password** | Admin password for the chosen username. This is used to login to the Network License Manager for MATLAB dashboard. |
 | **Existing Vnet Resource ID** | Use this optional parameter to specify the Resource ID of an existing virtual network to deploy your server into. Specify this parameter only when you deploy using the Existing Virtual Network option. |
 | **Existing Subnet Name** | Use this optional parameter to specify the name of an existing subnet within your virtual network to deploy your server into. Specify this parameter only when you deploy using the Existing Virtual Network option. |

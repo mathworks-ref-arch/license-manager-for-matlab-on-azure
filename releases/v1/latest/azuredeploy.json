@@ -21,9 +21,10 @@
     "adminUsername": {
       "defaultValue": "manager",
       "minLength": 7,
+      "maxLength": 20,
       "type": "String",
       "metadata": {
-        "description": "Admin username, this is used to login to the Network License Manager for MATLAB dashboard."
+        "description": "Admin username, this is used to login to the Network License Manager for MATLAB dashboard. The username must start with a letter or underscore and contain only letters, digits, underscores (_), periods (.) and hyphens (-)."
       }
     },
     "adminPassword": {
@@ -89,6 +90,9 @@
     "subnetRef": "[resourceId('Microsoft.Network/virtualNetworks/subnets', variables('virtualNetworkName'), variables('subnetName'))]",
     "subnetId": "[if(equals(variables('newOrExistingVirtualNetwork'),'new'), variables('subnetRef'), concat(parameters('existingVnetResourceID'), '/subnets/', parameters('existingSubnetName')))]",
     "createPublicIPAddress": "[if(equals(parameters('createPublicIPAddress'), 'Yes'), bool('true'), bool('false'))]",
+    "adminUsernameInvalidChars": "[filter(range(0, length(parameters('adminUsername'))), lambda('i', not(contains('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-', substring(parameters('adminUsername'), lambdaVariables('i'), 1)))))]",
+    "adminUsernameIsValid": "[and(empty(variables('adminUsernameInvalidChars')), not(contains('0123456789.-', first(parameters('adminUsername')))), not(endsWith(parameters('adminUsername'), '.')))]",
+    "adminUsername": "[if(variables('adminUsernameIsValid'), parameters('adminUsername'), parameters('Invalid adminUsername: it must start with a letter or underscore, contain only letters, digits, underscores, periods and hyphens, and not end with a period'))]",
     "cuaTrackingNum": "pid-3519fce2-01d2-4019-90dc-b6566eacbe89-partnercenter",
     "resourceGroupUniqueString": "[uniqueString(resourceGroup().id)]",
     "windowsVMNameLengthLimit": 15,
@@ -99,7 +103,7 @@
     "publisher": "mathworks-inc",
     "offer": "license-manager-ref-arch-win",
     "sku": "license-manager-ref-arch-win-sku-r2026b",
-    "version": "20262.0.1411756",
+    "version": "20262.0.1564702",
     "imageReference": {
       "publisher": "[variables('publisher')]",
       "offer": "[variables('offer')]",
@@ -309,7 +313,7 @@
       "properties": {
         "osProfile": {
           "computerName": "[variables('serverMachineName')]",
-          "adminUsername": "[parameters('adminUsername')]",
+          "adminUsername": "[variables('adminUsername')]",
           "adminPassword": "[parameters('adminPassword')]",
           "windowsConfiguration": {
             "provisionVmAgent": "true"
@@ -354,7 +358,7 @@
           "fileUris": "[variables('fileUris')]"
         },
         "protectedSettings": {
-          "commandToExecute": "[if(variables('createPublicIPAddress'), concat(variables('installCommand'),' -DNS ', reference(variables('publicIPName'), '2023-06-01').dnsSettings.fqdn, ' -Username ', parameters('adminUsername')), concat(variables('installCommand'),' -DNS ', reference(variables('serverNICName'), '2023-06-01').ipConfigurations[0].properties.privateIPAddress, ' -Username ', parameters('adminUsername')))]"
+          "commandToExecute": "[if(variables('createPublicIPAddress'), concat(variables('installCommand'),' -DNS ', reference(variables('publicIPName'), '2023-06-01').dnsSettings.fqdn, ' -Username ', variables('adminUsername')), concat(variables('installCommand'),' -DNS ', reference(variables('serverNICName'), '2023-06-01').ipConfigurations[0].properties.privateIPAddress, ' -Username ', variables('adminUsername')))]"
         }
       }
     },
